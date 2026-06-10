@@ -10,10 +10,8 @@ namespace Intro261
     {
         static void Main(string[] args)
         {
-
-            Menu menu = new Menu();
-            menu.Execute();
-
+            Game g = new Game();
+            g.Execute();
         
 
 
