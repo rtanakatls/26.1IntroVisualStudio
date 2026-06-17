@@ -38,6 +38,15 @@ namespace Intro261
                     EnemyTurn();
                 }
             }
+
+            if (life > 0)
+            {
+                Console.WriteLine("El jugador gana");
+            }
+            else
+            {
+                Console.WriteLine("El jugador pierde");
+            }
         }
 
         private void PlayerTurn()
@@ -62,7 +71,22 @@ namespace Intro261
 
         private void EnemyTurn()
         {
-
+            Console.WriteLine($"Es turno del enemigo {enemyTurn}");
+            if (enemyLifes[enemyTurn] <= 0)
+            {
+                Console.WriteLine("El enemigo está muerto y no puede atacar");
+            }
+            else
+            {
+                Console.WriteLine("El enemigo ataca");
+                life--;
+                Console.WriteLine($"Al jugador le queda {life} de vida");
+            }
+            enemyTurn++;
+            if(enemyTurn>=enemyLifes.Length)
+            {
+                enemyTurn=0;
+            }
         }
 
         private bool IsEnemyAlive()
