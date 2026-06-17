@@ -10,9 +10,71 @@ namespace Intro261
     {
         private string[] texts;
 
+        private int life;
+
+        private int[] enemyLifes;
+
+        private int enemyTurn;
+
         public void Execute()
         {
-            Play();
+            PlayRPG();
+        }
+
+        private void PlayRPG()
+        {
+            life = 10;
+            enemyLifes = new int[3];
+            enemyLifes[0] = 3;
+            enemyLifes[1] = 2;
+            enemyLifes[2] = 3;
+            enemyTurn = 0;
+
+            while (IsEnemyAlive() && life > 0)
+            {
+                PlayerTurn();
+                if(IsEnemyAlive())
+                {
+                    EnemyTurn();
+                }
+            }
+        }
+
+        private void PlayerTurn()
+        {
+            Console.WriteLine($"Tienes {life} de vida");
+            Console.WriteLine($"Introduce el número del enemigo a atacar:");
+            for(int i = 0; i < enemyLifes.Length; i++)
+            {
+                Console.WriteLine($"{i}: Vida: {enemyLifes[i]}");
+            }
+
+            int selected = int.Parse(Console.ReadLine());
+            if (selected >= 0 && selected < enemyLifes.Length) 
+            {
+                enemyLifes[selected]--;
+            }
+            else
+            {
+                Console.WriteLine("Enemigo no existe");
+            }
+        }
+
+        private void EnemyTurn()
+        {
+
+        }
+
+        private bool IsEnemyAlive()
+        {
+            for(int i=0;i<enemyLifes.Length; i++)
+            {
+                if (enemyLifes[i] > 0)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private void Play()
